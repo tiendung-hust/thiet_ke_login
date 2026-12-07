@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 780" width="840" height="780">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+  </defs>
+  <rect width="840" height="780" fill="#ffffff" rx="10" />
+  <style>
+    .title { font-family: "Segoe UI", system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+    .term-text { font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    .box-text { font-family: "Segoe UI", system-ui, sans-serif; font-size: 12.5px; font-weight: 600; fill: #1e293b; text-anchor: middle; }
+    .cond-text { font-family: "Segoe UI", system-ui, sans-serif; font-size: 12px; font-weight: 600; fill: #92400e; text-anchor: middle; }
+    .err-text { font-family: "Segoe UI", system-ui, sans-serif; font-size: 12px; font-weight: 600; fill: #991b1b; text-anchor: middle; }
+    .branch-label { font-family: "Segoe UI", system-ui, sans-serif; font-size: 12px; font-weight: 700; fill: #334155; }
+    .line { stroke: #334155; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+  </style>
+
+  <text x="420" y="26" text-anchor="middle" class="title">LƯU ĐỒ THUẬT TOÁN — ĐĂNG NHẬP (LOGIN)</text>
+
+  <!-- 1. Bắt đầu (Elip) -->
+  <rect x="135" y="44" width="190" height="40" rx="20" fill="#1d4ed8" />
+  <text x="230" y="69" class="term-text">Bắt đầu Đăng nhập</text>
+  <path d="M 230 84 L 230 108" class="line" />
+
+  <!-- 2. Nhập dữ liệu (Hình bình hành) -->
+  <polygon points="95,110 385,110 365,156 75,156" fill="#f1f5f9" stroke="#334155" stroke-width="1.6" />
+  <text x="230" y="137" class="box-text">Nhập username, password trên SCR-01</text>
+  <path d="M 230 156 L 230 180" class="line" />
+
+  <!-- 3. Chuẩn hóa username (Chữ nhật) -->
+  <rect x="85" y="182" width="290" height="42" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+  <text x="230" y="208" class="box-text">Chuẩn hóa username = username.trim()</text>
+  <path d="M 230 224 L 230 248" class="line" />
+
+  <!-- 4. Kiểm tra rỗng (Hình thoi) -->
+  <polygon points="230,250 370,290 230,330 90,290" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+  <text x="230" y="286" class="cond-text">username hoặc</text>
+  <text x="230" y="302" class="cond-text">password rỗng?</text>
+
+  <!-- Nhánh Có từ Kiểm tra rỗng -> Báo lỗi A1 -->
+  <path d="M 370 290 L 508 290" class="line" />
+  <text x="415" y="282" class="branch-label">Có (A1)</text>
+  <rect x="510" y="264" width="290" height="52" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+  <text x="655" y="286" class="err-text">Báo lỗi thiếu trường bắt buộc</text>
+  <text x="655" y="303" class="err-text">ngay trên SCR-01</text>
+
+  <!-- Nhánh Không từ Kiểm tra rỗng -> Băm SHA-256 -->
+  <path d="M 230 330 L 230 356" class="line" />
+  <text x="240" y="347" class="branch-label">Không</text>
+
+  <!-- 5. Băm SHA-256 & Tra cứu D1 -->
+  <rect x="75" y="358" width="310" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+  <text x="230" y="378" class="box-text">Băm input_hash = SHA256(password)</text>
+  <text x="230" y="395" class="box-text">&amp; tra cứu bản ghi u theo username</text>
+  <path d="M 230 406 L 230 430" class="line" />
+
+  <!-- 6. Kiểm tra tồn tại u (Hình thoi) -->
+  <polygon points="230,432 365,470 230,508 95,470" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+  <text x="230" y="474" class="cond-text">Tìm thấy bản ghi u?</text>
+
+  <!-- Nhánh Không từ Tìm thấy u -> Báo lỗi A2/A3 -->
+  <path d="M 365 470 L 655 470 L 655 508" class="line" />
+  <text x="435" y="462" class="branch-label">Không (A2)</text>
+
+  <!-- Nhánh Có từ Tìm thấy u -> So khớp hash -->
+  <path d="M 230 508 L 230 536" class="line" />
+  <text x="240" y="525" class="branch-label">Có</text>
+
+  <!-- 7. Kiểm tra khớp password_hash (Hình thoi) -->
+  <polygon points="230,538 375,578 230,618 85,578" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+  <text x="230" y="574" class="cond-text">u.password_hash ==</text>
+  <text x="230" y="590" class="cond-text">input_hash?</text>
+
+  <!-- Nhánh Không từ Kiểm tra hash -> Báo lỗi A2/A3 -->
+  <path d="M 375 578 L 508 578" class="line" />
+  <text x="415" y="570" class="branch-label">Không (A3)</text>
+
+  <!-- Hộp lỗi chung A2 / A3 -->
+  <rect x="510" y="510" width="290" height="82" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+  <text x="655" y="534" class="err-text">Báo lỗi chung trên SCR-01:</text>
+  <text x="655" y="553" class="err-text">"Tên đăng nhập hoặc mật khẩu</text>
+  <text x="655" y="570" class="err-text">không chính xác."</text>
+
+  <!-- Kết nối cả 2 hộp lỗi -> Kết thúc thất bại -->
+  <path d="M 800 290 L 820 290 L 820 688 L 762 688" class="line" />
+  <path d="M 655 592 L 655 666" class="line" />
+
+  <!-- Kết thúc thất bại (Elip đỏ) -->
+  <rect x="550" y="668" width="210" height="40" rx="20" fill="#dc2626" />
+  <text x="655" y="693" class="term-text">Kết thúc (Giữ ở SCR-01)</text>
+
+  <!-- Nhánh Có từ Kiểm tra hash -> Tạo phiên & SCR-02 -->
+  <path d="M 230 618 L 230 644" class="line" />
+  <text x="240" y="635" class="branch-label">Có</text>
+
+  <rect x="75" y="646" width="310" height="48" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+  <text x="230" y="666" class="box-text">Khởi tạo phiên làm việc (session)</text>
+  <text x="230" y="683" class="box-text">&amp; chuyển sang màn hình SCR-02</text>
+  <path d="M 230 694 L 230 718" class="line" />
+
+  <!-- Kết thúc thành công (Elip xanh) -->
+  <rect x="115" y="720" width="230" height="40" rx="20" fill="#15803d" />
+  <text x="230" y="745" class="term-text">Kết thúc (Đăng nhập thành công)</text>
+</svg>

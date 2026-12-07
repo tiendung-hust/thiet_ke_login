@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" width="820" height="220">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+  </defs>
+  <rect width="820" height="220" fill="#ffffff" rx="10" />
+  <style>
+    .title { font-family: "Segoe UI", system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+    .entity-text { font-family: "Segoe UI", system-ui, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .proc-text { font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; font-weight: 700; fill: #1e3a8a; text-anchor: middle; }
+    .flow-label { font-family: "Segoe UI", system-ui, sans-serif; font-size: 12px; font-weight: 500; fill: #334155; text-anchor: middle; }
+    .arrow-line { stroke: #334155; stroke-width: 1.7; fill: none; marker-end: url(#arrow); }
+  </style>
+
+  <text x="410" y="28" text-anchor="middle" class="title">SƠ ĐỒ LUỒNG DỮ LIỆU (DFD) — MỨC NGỮ CẢNH</text>
+
+  <!-- Tác nhân ngoài: Người dùng -->
+  <rect x="48" y="88" width="150" height="72" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="2" />
+  <text x="123" y="129" class="entity-text">Người dùng</text>
+
+  <!-- Tiến trình 0: Hệ thống Đăng nhập -->
+  <rect x="572" y="76" width="196" height="96" rx="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <line x1="572" y1="106" x2="768" y2="106" stroke="#2563eb" stroke-width="1.4" />
+  <text x="670" y="96" class="proc-text">0</text>
+  <text x="670" y="132" class="proc-text">Hệ thống</text>
+  <text x="670" y="150" class="proc-text">Đăng nhập (Login)</text>
+
+  <!-- Luồng dữ liệu vào -->
+  <path d="M 198 104 L 570 104" class="arrow-line" />
+  <rect x="248" y="83" width="274" height="20" fill="#ffffff" />
+  <text x="385" y="97" class="flow-label">Thông tin đăng nhập / Yêu cầu đăng xuất</text>
+
+  <!-- Luồng dữ liệu ra -->
+  <path d="M 572 146 L 200 146" class="arrow-line" />
+  <rect x="242" y="152" width="286" height="20" fill="#ffffff" />
+  <text x="385" y="166" class="flow-label">Thông báo lỗi hoặc Màn hình chính (SCR-02)</text>
+</svg>

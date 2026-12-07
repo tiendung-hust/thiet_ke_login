@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 490" width="980" height="490">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+  </defs>
+  <rect width="980" height="490" fill="#ffffff" rx="10" />
+  <style>
+    .title { font-family: "Segoe UI", system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+    .entity-text { font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .proc-id { font-family: "Segoe UI", system-ui, sans-serif; font-size: 12px; font-weight: 700; fill: #1d4ed8; text-anchor: middle; }
+    .proc-name { font-family: "Segoe UI", system-ui, sans-serif; font-size: 12.5px; font-weight: 600; fill: #1e293b; text-anchor: middle; }
+    .store-text { font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .flow-label { font-family: "Segoe UI", system-ui, sans-serif; font-size: 12px; font-weight: 500; fill: #334155; text-anchor: middle; }
+    .line { stroke: #334155; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+  </style>
+
+  <text x="490" y="26" text-anchor="middle" class="title">SƠ ĐỒ LUỒNG DỮ LIỆU (DFD) — MỨC CHI TIẾT (MỨC 0 / 1)</text>
+
+  <!-- Tác nhân ngoài: Người dùng -->
+  <rect x="28" y="190" width="128" height="72" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="2" />
+  <text x="92" y="230" class="entity-text">Người dùng</text>
+
+  <!-- Tiến trình 1.1 -->
+  <rect x="255" y="65" width="180" height="82" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+  <line x1="255" y1="90" x2="435" y2="90" stroke="#2563eb" stroke-width="1.2" />
+  <text x="345" y="82" class="proc-id">1.1</text>
+  <text x="345" y="112" class="proc-name">Tiếp nhận &amp; kiểm tra</text>
+  <text x="345" y="130" class="proc-name">dữ liệu đầu vào</text>
+
+  <!-- Tiến trình 1.2 -->
+  <rect x="525" y="65" width="175" height="82" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+  <line x1="525" y1="90" x2="700" y2="90" stroke="#2563eb" stroke-width="1.2" />
+  <text x="612" y="82" class="proc-id">1.2</text>
+  <text x="612" y="112" class="proc-name">Băm mật khẩu</text>
+  <text x="612" y="130" class="proc-name">(SHA-256)</text>
+
+  <!-- Tiến trình 1.3 -->
+  <rect x="525" y="220" width="175" height="82" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+  <line x1="525" y1="245" x2="700" y2="245" stroke="#2563eb" stroke-width="1.2" />
+  <text x="612" y="237" class="proc-id">1.3</text>
+  <text x="612" y="267" class="proc-name">Đối chiếu kho</text>
+  <text x="612" y="285" class="proc-name">dữ liệu Users</text>
+
+  <!-- Kho dữ liệu D1: Users (mở cạnh phải chuẩn Gane-Sarson) -->
+  <rect x="780" y="232" width="170" height="58" fill="#fefce8" />
+  <path d="M 950 232 L 780 232 L 780 290 L 950 290" fill="none" stroke="#ca8a04" stroke-width="2" />
+  <line x1="822" y1="232" x2="822" y2="290" stroke="#ca8a04" stroke-width="1.6" />
+  <text x="801" y="266" text-anchor="middle" class="store-text">D1</text>
+  <text x="886" y="266" text-anchor="middle" class="store-text">Users</text>
+
+  <!-- Tiến trình 1.4 -->
+  <rect x="255" y="345" width="195" height="84" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+  <line x1="255" y1="370" x2="450" y2="370" stroke="#2563eb" stroke-width="1.2" />
+  <text x="352" y="362" class="proc-id">1.4</text>
+  <text x="352" y="392" class="proc-name">Khởi tạo / xóa phiên</text>
+  <text x="352" y="410" class="proc-name">&amp; phản hồi kết quả</text>
+
+  <!-- Luồng 1: Người dùng -> 1.1 -->
+  <path d="M 92 190 L 92 106 L 253 106" class="line" />
+  <rect x="108" y="84" width="132" height="20" fill="#ffffff" />
+  <text x="174" y="98" class="flow-label">username, password</text>
+
+  <!-- Luồng 2: Người dùng -> 1.4 (Đăng xuất) -->
+  <path d="M 92 262 L 92 372 L 253 372" class="line" />
+  <rect x="106" y="349" width="134" height="20" fill="#ffffff" />
+  <text x="173" y="363" class="flow-label">Yêu cầu đăng xuất</text>
+
+  <!-- Luồng 3: 1.4 -> Người dùng (Phản hồi) -->
+  <path d="M 255 406 L 62 406 L 62 264" class="line" />
+  <rect x="64" y="414" width="186" height="20" fill="#ffffff" />
+  <text x="157" y="428" class="flow-label">Phiên SCR-02 / Thông báo lỗi</text>
+
+  <!-- Luồng 4: 1.1 -> 1.2 (Mật khẩu hợp lệ) -->
+  <path d="M 435 106 L 523 106" class="line" />
+  <rect x="442" y="84" width="76" height="18" fill="#ffffff" />
+  <text x="480" y="97" class="flow-label">password</text>
+
+  <!-- Luồng 5: 1.1 -> 1.4 (Lỗi bỏ trống) -->
+  <path d="M 345 147 L 345 343" class="line" />
+  <rect x="266" y="232" width="158" height="20" fill="#ffffff" />
+  <text x="345" y="246" class="flow-label">Lỗi bỏ trống trường</text>
+
+  <!-- Luồng 6: 1.1 -> 1.3 (username chuẩn hóa) -->
+  <path d="M 405 147 L 405 256 L 523 256" class="line" />
+  <rect x="415" y="205" width="102" height="32" fill="#ffffff" />
+  <text x="466" y="218" class="flow-label">username</text>
+  <text x="466" y="233" class="flow-label">(đã chuẩn hóa)</text>
+
+  <!-- Luồng 7: 1.2 -> 1.3 (password_hash đầu vào) -->
+  <path d="M 612 147 L 612 218" class="line" />
+  <rect x="546" y="172" width="132" height="20" fill="#ffffff" />
+  <text x="612" y="186" class="flow-label">password_hash</text>
+
+  <!-- Luồng 8: D1: Users -> 1.3 -->
+  <path d="M 780 261 L 702 261" class="line" />
+  <rect x="706" y="238" width="70" height="18" fill="#ffffff" />
+  <text x="741" y="251" class="flow-label">Hồ sơ User</text>
+
+  <!-- Luồng 9: 1.3 -> 1.4 -->
+  <path d="M 612 302 L 612 388 L 452 388" class="line" />
+  <rect x="468" y="365" width="142" height="20" fill="#ffffff" />
+  <text x="539" y="379" class="flow-label">Kết quả xác thực</text>
+</svg>

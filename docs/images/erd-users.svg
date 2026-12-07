@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300">
+  <rect width="680" height="300" fill="#ffffff" rx="10" />
+  <style>
+    .title { font-family: "Segoe UI", system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: #0f172a; }
+    .hdr-text { font-family: "Segoe UI", system-ui, sans-serif; font-size: 13.5px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    .col-key { font-family: "Segoe UI", system-ui, sans-serif; font-size: 12px; font-weight: 700; fill: #b45309; }
+    .col-type { font-family: Consolas, "Courier New", monospace; font-size: 12px; font-weight: 600; fill: #0369a1; }
+    .col-name { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .col-desc { font-family: "Segoe UI", system-ui, sans-serif; font-size: 12px; fill: #475569; }
+    .note { font-family: "Segoe UI", system-ui, sans-serif; font-size: 12px; fill: #64748b; text-anchor: middle; }
+  </style>
+
+  <text x="340" y="28" text-anchor="middle" class="title">MÔ HÌNH DỮ LIỆU (ERD) — BẢNG USERS</text>
+
+  <!-- Thực thể USERS -->
+  <rect x="40" y="48" width="600" height="214" rx="10" fill="#f8fafc" stroke="#1e40af" stroke-width="2" />
+  <path d="M 40 58 Q 40 48 50 48 L 630 48 Q 640 48 640 58 L 640 88 L 40 88 Z" fill="#1e40af" />
+  <text x="340" y="73" class="hdr-text">USERS (Kho dữ liệu D1)</text>
+
+  <!-- Đường kẻ ngang giữa các dòng thuộc tính -->
+  <line x1="40" y1="122" x2="640" y2="122" stroke="#cbd5e1" stroke-width="1" />
+  <line x1="40" y1="156" x2="640" y2="156" stroke="#cbd5e1" stroke-width="1" />
+  <line x1="40" y1="190" x2="640" y2="190" stroke="#cbd5e1" stroke-width="1" />
+  <line x1="40" y1="224" x2="640" y2="224" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- Các cột dọc -->
+  <line x1="100" y1="88" x2="100" y2="262" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="230" y1="88" x2="230" y2="262" stroke="#e2e8f0" stroke-width="1" />
+  <line x1="370" y1="88" x2="370" y2="262" stroke="#e2e8f0" stroke-width="1" />
+
+  <!-- Dòng 1: user_id -->
+  <text x="70" y="110" text-anchor="middle" class="col-key">PK</text>
+  <text x="115" y="110" class="col-type">INT</text>
+  <text x="245" y="110" class="col-name">user_id</text>
+  <text x="385" y="110" class="col-desc">Khóa chính, tự tăng (NOT NULL)</text>
+
+  <!-- Dòng 2: username -->
+  <text x="70" y="144" text-anchor="middle" class="col-key">UK</text>
+  <text x="115" y="144" class="col-type">VARCHAR(50)</text>
+  <text x="245" y="144" class="col-name">username</text>
+  <text x="385" y="144" class="col-desc">Tên đăng nhập duy nhất (NOT NULL)</text>
+
+  <!-- Dòng 3: password_hash -->
+  <text x="70" y="178" text-anchor="middle" class="col-desc">—</text>
+  <text x="115" y="178" class="col-type">CHAR(64)</text>
+  <text x="245" y="178" class="col-name">password_hash</text>
+  <text x="385" y="178" class="col-desc">Mã băm SHA-256 hex (NOT NULL)</text>
+
+  <!-- Dòng 4: full_name -->
+  <text x="70" y="212" text-anchor="middle" class="col-desc">—</text>
+  <text x="115" y="212" class="col-type">VARCHAR(100)</text>
+  <text x="245" y="212" class="col-name">full_name</text>
+  <text x="385" y="212" class="col-desc">Họ tên hiển thị ở SCR-02 (NOT NULL)</text>
+
+  <!-- Dòng 5: created_at -->
+  <text x="70" y="248" text-anchor="middle" class="col-desc">—</text>
+  <text x="115" y="248" class="col-type">DATETIME</text>
+  <text x="245" y="248" class="col-name">created_at</text>
+  <text x="385" y="248" class="col-desc">Thời điểm tạo tài khoản (NOT NULL)</text>
+
+  <text x="340" y="284" class="note">Phạm vi tối giản đúng đề bài: 1 thực thể độc lập lưu tài khoản và mật khẩu đã băm SHA-256</text>
+</svg>
