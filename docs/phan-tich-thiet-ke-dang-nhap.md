@@ -287,82 +287,81 @@ flowchart TD
 
 ## Phần 7: Thiết kế giao diện (UI Wireframe)
 
-Chương trình minh họa thiết kế gồm 3 vùng màn hình/thành phần trực quan:
+Giao diện được thiết kế theo phong cách **tối giản chuẩn SaaS (Light Mode mặc định, có nút chuyển Sáng/Tối)**, thẻ đăng nhập căn giữa sạch sẽ như sản phẩm thực tế, và phần minh họa kỹ thuật (`SCR-03`) đặt gọn trong **Ngăn kéo trượt bên phải (Slide-over Drawer)** mặc định đóng:
 
-### 7.1. Wireframe `SCR-01` — Màn hình Đăng nhập
+### 7.1. Wireframe `SCR-01` — Màn hình Đăng nhập (căn giữa)
 
 ```text
-+-------------------------------------------------------+
-| [UC-01] Minh hoa thiet ke: Dang nhap   [An minh hoa]  |
-+-------------------------------------------------------+
-|  [SCR-01]                                             |
-|  DANG NHAP                                            |
-|  Nhap ten dang nhap va mat khau de truy cap he thong. |
-|                                                       |
-|  +-------------------------------------------------+  |
-|  | [!] Thong bao loi chung (neu co)                |  |
-|  +-------------------------------------------------+  |
-|                                                       |
-|  Ten dang nhap *                                      |
-|  +-------------------------------------------------+  |
-|  | Vi du: nguyenvana                               |  |
-|  +-------------------------------------------------+  |
-|  Loi truong username (neu bo trong)                   |
-|                                                       |
-|  Mat khau *                                           |
-|  +---------------------------------------+---------+  |
-|  | Nhap mat khau                         |  Hien   |  |
-|  +---------------------------------------+---------+  |
-|  Loi truong password (neu bo trong)                   |
-|                                                       |
-|  [                   Dang nhap                     ]  |
-|                                                       |
-|  Tai khoan mau: nguyenvana / 123456 | admin / admin123|
-+-------------------------------------------------------+
+                                            [Moon]  [Luong thiet ke (o)]
+                                            
+        +----------------------------------------------+
+        |  [Icon Khoa]                                 |
+        |  Dang nhap                                   |
+        |  Nhap ten dang nhap va mat khau de tiep tuc. |
+        |                                              |
+        |  +----------------------------------------+  |
+        |  | (!) Thong bao loi chung (neu co)       |  |
+        |  +----------------------------------------+  |
+        |                                              |
+        |  Ten dang nhap                               |
+        |  +----------------------------------------+  |
+        |  | Nhap ten dang nhap                     |  |
+        |  +----------------------------------------+  |
+        |  Loi truong username (neu bo trong)          |
+        |                                              |
+        |  Mat khau                                    |
+        |  +----------------------------------+-----+  |
+        |  | Nhap mat khau                    | Eye |  |
+        |  +----------------------------------+-----+  |
+        |  Loi truong password (neu bo trong)          |
+        |                                              |
+        |  [               Dang nhap                ]  |
+        +----------------------------------------------+
+        Tai khoan mau: nguyenvana / 123456 · Xem tat ca & DFD
 ```
 
 ### 7.2. Wireframe `SCR-02` — Màn hình Chính sau khi đăng nhập
 
 ```text
-+-------------------------------------------------------+
-|  [SCR-02]                                             |
-|  Xin chao, Nguyen Van A!                              |
-|  Ban da dang nhap thanh cong vao he thong.            |
-|                                                       |
-|  +-------------------------------------------------+  |
-|  | Ma nguoi dung (user_id)        : #1             |  |
-|  | Ten dang nhap (username)       : nguyenvana     |  |
-|  | Thoi diem dang nhap            : 2026-12-07 ... |  |
-|  | Trang thai phien               : Dang hoat dong |  |
-|  +-------------------------------------------------+  |
-|                                                       |
-|  [                   Dang xuat                     ]  |
-+-------------------------------------------------------+
+                                            [Moon]  [Luong thiet ke (*)]
+
+        +----------------------------------------------+
+        |  (NA)  Xin chao, Nguyen Van A                |
+        |        Phien dang nhap dang hoat dong        |
+        |                                              |
+        |  +----------------------------------------+  |
+        |  | Ten dang nhap            nguyenvana    |  |
+        |  | Ma nguoi dung            #1            |  |
+        |  | Dang nhap luc            2026-12-10... |  |
+        |  +----------------------------------------+  |
+        |                                              |
+        |  [               Dang xuat                ]  |
+        +----------------------------------------------+
 ```
 
-### 7.3. Wireframe `SCR-03` — Panel Minh họa luồng thiết kế (bật/tắt)
+### 7.3. Wireframe `SCR-03` — Ngăn kéo trượt Minh họa luồng thiết kế (mặc định đóng)
 
 ```text
-+-------------------------------------------------------------------+
-| [SCR-03] Minh hoa luong thiet ke                                  |
-| Doi chieu truc tiep voi DFD, Luu do & Kho du lieu D1              |
-|-------------------------------------------------------------------|
-| 1. Kich ban kiem thu nhanh (dien form 1 cham)                     |
-|  [Thanh cong (nguyenvana)]  [Sai mat khau]                        |
-|  [Khong ton tai tai khoan]  [Bo trong du lieu]                    |
-|-------------------------------------------------------------------|
-| 2. Dau vet thuc thi DFD & Luu do thuat toan                       |
-|  | 1.1 Tiep nhan & kiem tra dau vao                 [Dat]         |
-|  | 1.2 Bam mat khau (SHA-256)                       [Dat]         |
-|  | 1.3 Doi chieu kho du lieu D1: Users              [Dat]         |
-|  | 1.4 Khoi tao phien & phan hoi ket qua            [Dat]         |
-|-------------------------------------------------------------------|
-| 3. Kho du lieu D1: Bang Users          [Khoi tao lai bang Users]  |
-|  | user_id | username / full_name | password_hash (SHA-256)     | |
-|  |    1    | nguyenvana           | 8d969eef6eca...adc6c92      | |
-|  |    2    | tranthib             | fc8d5c17ee6b...c62de28      | |
-|  |    3    | admin                | 240be518fabd...4c720a9      | |
-+-------------------------------------------------------------------+
+                                    +-----------------------------------------+
+                                    | UC-01 · SCR-03 · DFD & ERD          [X] |
+                                    | Minh hoa luong thiet ke                 |
+                                    |-----------------------------------------|
+                                    | 1. Kich ban kiem thu nhanh              |
+                                    |  [Thanh cong]     [Sai mat khau]        |
+                                    |  [Sai tai khoan]  [Bo trong du lieu]    |
+                                    |-----------------------------------------|
+                                    | 2. Dau vet thuc thi DFD (1.1 -> 1.4)    |
+                                    |  | 1.1 Kiem tra dau vao         [Dat]   |
+                                    |  | 1.2 Bam mat khau (SHA-256)   [Dat]   |
+                                    |  | 1.3 Doi chieu D1: Users      [Dat]   |
+                                    |  | 1.4 Khoi tao phien & phan hoi[Dat]   |
+                                    |-----------------------------------------|
+                                    | 3. Kho du lieu D1: Users  [Khoi tao lai]|
+                                    |  | ID | username     | password_hash   ||
+                                    |  |  1 | nguyenvana   | 8d969eef...c6c92||
+                                    |  |  2 | tranthib     | fc8d5c17...62de28||
+                                    |  |  3 | admin        | 240be518...720a9 ||
+                                    +-----------------------------------------+
 ```
 
 ### 7.4. Bảng đặc tả các thành phần giao diện chính
@@ -371,11 +370,13 @@ Chương trình minh họa thiết kế gồm 3 vùng màn hình/thành phần t
 | :--- | :--- | :--- | :--- |
 | `username-input` | Ô nhập văn bản | Tên đăng nhập | Nhập tên đăng nhập; tự xóa lỗi trường khi người dùng gõ lại |
 | `password-input` | Ô nhập mật khẩu | Mật khẩu | Ẩn ký tự mặc định (`type="password"`) |
-| `toggle-password-btn` | Nút phụ | Hiện / Ẩn | Chuyển đổi qua lại giữa `password` và `text` |
+| `toggle-password-btn` | Nút icon mắt | Hiện / Ẩn | Chuyển đổi qua lại giữa `password` và `text` |
 | `login-submit-btn` | Nút chính | Đăng nhập | Kích hoạt luồng `authenticateUser()` từ Tiến trình 1.1 -> 1.4 |
 | `logout-btn` | Nút hành động | Đăng xuất | Gọi `logoutUser()` xóa phiên và quay lại `SCR-01` |
-| `toggle-design-btn` | Nút bật/tắt | Ẩn / Hiện minh họa thiết kế | Ẩn hoặc hiện Panel `SCR-03` để đối chiếu thiết kế |
-| `reset-db-btn` | Nút phụ | Khởi tạo lại bảng `Users` | Nạp lại 3 bản ghi mẫu vào `localStorage` |
+| `theme-toggle-btn` | Nút icon góc phải | Sáng / Tối | Chuyển đổi Light / Dark Mode và lưu `assgm_login_theme_v1` |
+| `open-drawer-btn` | Nút pill góc phải | Luồng thiết kế | Trượt mở ngăn kéo `SCR-03` kèm chấm trạng thái DFD (`idle`/`pass`/`fail`) |
+| `close-drawer-btn` | Nút đóng ngăn kéo | Đóng (`X`) | Đóng ngăn kéo `SCR-03` (cũng hỗ trợ bấm nền mờ hoặc phím `Esc`) |
+| `reset-db-btn` | Nút phụ | Khởi tạo lại | Nạp lại 3 bản ghi mẫu vào `localStorage` |
 
 ---
 
@@ -391,7 +392,7 @@ Chương trình minh họa thiết kế gồm 3 vùng màn hình/thành phần t
 | Tiến trình **1.4** (Tạo/xóa phiên & phản hồi) | `demo/js/auth.js` | `createSession(user)`, `getCurrentSession()`, `logoutUser()` |
 | Kho dữ liệu **D1: Users** (ERD bảng `Users`) | `demo/js/database.js` | Khóa `assgm_login_users_v1`, hàm `initUsersTable()`, `getAllUsers()`, `resetUsersTable()` |
 | Giao diện **SCR-01** & **SCR-02** | `demo/index.html` & `demo/js/app.js` | Khối `#scr-01-login`, `#scr-02-home` và bộ điều khiển sự kiện |
-| Panel **SCR-03** (Minh họa luồng thiết kế) | `demo/js/trace.js` | `renderTraceSteps()`, `renderQuickTests()`, `renderUsersTable()` |
+| Ngăn kéo trượt **SCR-03** (Minh họa luồng thiết kế) | `demo/js/trace.js` & `demo/js/app.js` | `#scr-03-drawer`, `openDrawer()`, `renderTraceSteps()`, `renderQuickTests()`, `renderUsersTable()` |
 
 ### 8.2. Bảng kịch bản kiểm thử (Test Cases)
 
@@ -413,7 +414,7 @@ Chương trình minh họa thiết kế gồm 3 vùng màn hình/thành phần t
 1. Mở thư mục `demo/` trong bài nộp.
 2. Nhấp đúp trực tiếp vào tệp **`demo/index.html`** để mở bằng trình duyệt (Chrome, Edge, Firefox...).
 3. Chương trình chạy hoàn toàn **offline**, không cần cài đặt Node.js, Python hay máy chủ web.
-4. Có thể sử dụng các nút **Kịch bản kiểm thử nhanh** trong Panel `SCR-03` bên phải để kiểm tra nhanh từng nhánh của DFD và Lưu đồ thuật toán, hoặc nhấn **"Ẩn minh họa thiết kế"** ở góc trên bên phải để xem giao diện đăng nhập thuần túy.
+4. Mở ngăn kéo **"Luồng thiết kế"** ở góc trên bên phải để sử dụng các nút **Kịch bản kiểm thử nhanh**, quan sát dấu vết từng bước DFD / Lưu đồ thuật toán, xem bảng `Users`, hoặc nhấn nút biểu tượng Mặt trăng/Mặt trời để chuyển giao diện Sáng / Tối.
 
 ### 9.2. Cách xem và xuất ảnh sơ đồ Mermaid để chèn vào báo cáo (Word / PDF)
 - **Xem trực tiếp trong VS Code**: Cài extension *Markdown Preview Mermaid Support* (hoặc mở file trên GitHub), sau đó nhấn `Ctrl + Shift + V` để xem toàn bộ sơ đồ BFD, DFD, ERD và Flowchart được dựng hình trực quan.

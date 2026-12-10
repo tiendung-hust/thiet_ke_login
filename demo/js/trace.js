@@ -180,11 +180,11 @@
 
         var rows = users
             .map(function (u) {
-                var shortHash = u.password_hash.slice(0, 12) + "…" + u.password_hash.slice(-6);
-                var hint = passwordByUsername[u.username] ? " (MK mẫu: " + passwordByUsername[u.username] + ")" : "";
+                var shortHash = u.password_hash.slice(0, 10) + "…" + u.password_hash.slice(-6);
+                var hint = passwordByUsername[u.username] ? " (MK: " + passwordByUsername[u.username] + ")" : "";
                 return (
                     "<tr>" +
-                    "<td>" +
+                    '<td class="mono-val">' +
                     escapeHtml(u.user_id) +
                     "</td>" +
                     "<td><strong>" +

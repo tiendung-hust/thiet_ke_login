@@ -30,4 +30,4 @@ Bài làm hoàn chỉnh cho yêu cầu phân tích, thiết kế trường hợp
 | `tranthib` | `matkhau123` | Trần Thị B |
 | `admin` | `admin123` | Quản trị viên |
 
-3. Quan sát **Panel Minh họa luồng thiết kế** (`SCR-03`) ở bên phải để xem từng bước DFD / Lưu đồ thuật toán được thực thi theo thời gian thực (có thể bật/tắt bằng nút ở góc trên bên phải).
+3. Bấm nút **Luồng thiết kế** ở góc trên bên phải để mở ngăn kéo trượt (`SCR-03`) xem từng bước DFD / Lưu đồ thuật toán, bảng `Users` và các kịch bản kiểm thử nhanh (kèm nút chuyển đổi giao diện Sáng / Tối).

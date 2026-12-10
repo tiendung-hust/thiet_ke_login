@@ -1,53 +1,90 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minh họa thiết kế — Trường hợp sử dụng Đăng nhập (Login)</title>
+    <title>Đăng nhập hệ thống</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header class="topbar">
-        <div class="topbar-brand">
-            <span class="brand-badge">UC-01</span>
-            <div>
-                <h1 class="brand-title">Minh họa thiết kế: Đăng nhập hệ thống</h1>
-                <p class="brand-subtitle">Phân tích thiết kế hướng cấu trúc (DFD · ERD Users · Lưu đồ SHA-256)</p>
-            </div>
-        </div>
-        <button type="button" id="toggle-design-btn" class="btn btn-outline" aria-pressed="true">
-            Ẩn minh họa thiết kế
-        </button>
-    </header>
+    <div class="ambient-glow" aria-hidden="true"></div>
 
-    <main id="app-layout" class="app-layout">
-        <!-- Cột trái: Giao diện người dùng SCR-01 & SCR-02 -->
-        <section class="primary-column" aria-label="Giao diện chính của người dùng">
-            <!-- SCR-01: Màn hình Đăng nhập -->
-            <div id="scr-01-login" class="card auth-card">
-                <div class="card-header">
-                    <span class="screen-tag">SCR-01</span>
-                    <h2>Đăng nhập</h2>
-                    <p class="card-desc">Nhập tên đăng nhập và mật khẩu để truy cập hệ thống.</p>
+    <!-- Cụm nút tiện ích gọn nổi ở góc trên phải -->
+    <div class="floating-controls">
+        <button
+            type="button"
+            id="theme-toggle-btn"
+            class="icon-pill-btn"
+            aria-label="Chuyển sang giao diện tối"
+            title="Chuyển giao diện Sáng / Tối"
+        >
+            <svg id="theme-icon-moon" class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg id="theme-icon-sun" class="svg-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+        </button>
+
+        <button
+            type="button"
+            id="open-drawer-btn"
+            class="drawer-trigger-btn"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="scr-03-drawer"
+        >
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <span>Luồng thiết kế</span>
+            <span id="trace-status-dot" class="status-dot status-idle" aria-hidden="true"></span>
+        </button>
+    </div>
+
+    <!-- Vùng chính căn giữa -->
+    <main class="auth-stage">
+        <div class="stage-stack">
+            <!-- SCR-01: Thẻ Đăng nhập -->
+            <section id="scr-01-login" class="card auth-card" aria-labelledby="login-heading">
+                <div class="card-top">
+                    <div class="brand-emblem" aria-hidden="true">
+                        <svg class="svg-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <h1 id="login-heading" class="card-title">Đăng nhập</h1>
+                    <p class="card-subtitle">Nhập tên đăng nhập và mật khẩu để tiếp tục.</p>
                 </div>
 
-                <div id="form-alert" class="alert alert-error hidden" role="alert"></div>
+                <div id="form-alert" class="alert alert-error hidden" role="alert">
+                    <svg class="svg-icon alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <span id="form-alert-text"></span>
+                </div>
 
                 <form id="login-form" novalidate>
                     <div class="form-group">
-                        <label for="username-input">Tên đăng nhập <span class="required">*</span></label>
+                        <label for="username-input">Tên đăng nhập</label>
                         <input
                             type="text"
                             id="username-input"
                             name="username"
                             autocomplete="username"
-                            placeholder="Ví dụ: nguyenvana"
+                            placeholder="Nhập tên đăng nhập"
                         >
                         <p id="username-error" class="field-error" aria-live="polite"></p>
                     </div>
 
                     <div class="form-group">
-                        <label for="password-input">Mật khẩu <span class="required">*</span></label>
+                        <label for="password-input">Mật khẩu</label>
                         <div class="password-wrapper">
                             <input
                                 type="password"
@@ -56,8 +93,21 @@
                                 autocomplete="current-password"
                                 placeholder="Nhập mật khẩu"
                             >
-                            <button type="button" id="toggle-password-btn" class="btn-toggle-pw" aria-label="Hiện mật khẩu">
-                                Hiện
+                            <button
+                                type="button"
+                                id="toggle-password-btn"
+                                class="btn-toggle-pw"
+                                aria-label="Hiện mật khẩu"
+                                title="Hiện / Ẩn mật khẩu"
+                            >
+                                <svg id="pw-icon-eye" class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <svg id="pw-icon-eye-off" class="svg-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                                </svg>
                             </button>
                         </div>
                         <p id="password-error" class="field-error" aria-live="polite"></p>
@@ -67,90 +117,116 @@
                         Đăng nhập
                     </button>
                 </form>
+            </section>
 
-                <div class="sample-hint">
-                    <strong>Tài khoản mẫu:</strong> <code>nguyenvana</code> / <code>123456</code> ·
-                    <code>tranthib</code> / <code>matkhau123</code> ·
-                    <code>admin</code> / <code>admin123</code>
-                </div>
-            </div>
+            <!-- Dòng gợi ý tài khoản mẫu thật tinh tế dưới thẻ đăng nhập -->
+            <p id="sample-footnote" class="sample-footnote">
+                Tài khoản mẫu:
+                <button type="button" id="sample-quick-fill" class="link-btn" title="Điền nhanh tài khoản mẫu">
+                    <code>nguyenvana</code> / <code>123456</code>
+                </button>
+                <span class="dot-sep" aria-hidden="true">·</span>
+                <button type="button" id="open-drawer-link" class="link-btn">Xem tất cả &amp; DFD</button>
+            </p>
 
             <!-- SCR-02: Màn hình Chính sau khi đăng nhập -->
-            <div id="scr-02-home" class="card auth-card hidden">
-                <div class="card-header">
-                    <span class="screen-tag screen-tag-success">SCR-02</span>
-                    <h2>Xin chào, <span id="welcome-fullname">Người dùng</span>!</h2>
-                    <p class="card-desc">Bạn đã đăng nhập thành công vào hệ thống.</p>
-                </div>
-
-                <div class="session-box">
-                    <div class="session-row">
-                        <span class="session-label">Mã người dùng (user_id)</span>
-                        <span id="info-userid" class="session-value">-</span>
+            <section id="scr-02-home" class="card home-card hidden" aria-labelledby="home-heading">
+                <div class="home-header">
+                    <div class="avatar-wrap">
+                        <div id="avatar-initials" class="avatar-circle" aria-hidden="true">NA</div>
+                        <span class="avatar-presence" aria-hidden="true"></span>
                     </div>
-                    <div class="session-row">
-                        <span class="session-label">Tên đăng nhập (username)</span>
-                        <span id="info-username" class="session-value">-</span>
-                    </div>
-                    <div class="session-row">
-                        <span class="session-label">Thời điểm đăng nhập</span>
-                        <span id="info-loginat" class="session-value">-</span>
-                    </div>
-                    <div class="session-row">
-                        <span class="session-label">Trạng thái phiên</span>
-                        <span class="session-pill">Đang hoạt động</span>
-                    </div>
-                </div>
-
-                <button type="button" id="logout-btn" class="btn btn-danger btn-full">
-                    Đăng xuất
-                </button>
-            </div>
-        </section>
-
-        <!-- Cột phải: SCR-03 Panel Minh họa luồng thiết kế -->
-        <aside id="scr-03-panel" class="design-column" aria-label="Panel minh họa luồng thiết kế">
-            <div class="card panel-card">
-                <div class="panel-header">
-                    <span class="screen-tag screen-tag-info">SCR-03</span>
                     <div>
-                        <h3>Minh họa luồng thiết kế</h3>
-                        <p class="panel-subtitle">Đối chiếu trực tiếp với DFD mức chi tiết, Lưu đồ thuật toán &amp; Kho dữ liệu D1</p>
+                        <h1 id="home-heading" class="card-title home-title">
+                            Xin chào, <span id="welcome-fullname">Người dùng</span>
+                        </h1>
+                        <p class="card-subtitle home-subtitle">Phiên đăng nhập đang hoạt động</p>
                     </div>
                 </div>
 
-                <div class="panel-section">
-                    <h4 class="section-title">1. Kịch bản kiểm thử nhanh (điền form 1 chạm)</h4>
-                    <div id="quick-tests-container" class="quick-tests-grid"></div>
-                </div>
-
-                <div class="panel-section">
-                    <h4 class="section-title">2. Dấu vết thực thi DFD &amp; Lưu đồ thuật toán</h4>
-                    <div id="trace-steps-container" class="trace-list"></div>
-                </div>
-
-                <div class="panel-section">
-                    <div class="section-header-row">
-                        <h4 class="section-title">3. Kho dữ liệu D1: Bảng <code>Users</code></h4>
-                        <button type="button" id="reset-db-btn" class="btn btn-sm">Khởi tạo lại bảng Users</button>
+                <dl class="session-list">
+                    <div class="session-item">
+                        <dt>Tên đăng nhập</dt>
+                        <dd id="info-username" class="mono-val">-</dd>
                     </div>
-                    <div class="table-scroll">
-                        <table class="users-table">
-                            <thead>
-                                <tr>
-                                    <th>user_id</th>
-                                    <th>username / full_name</th>
-                                    <th>password_hash (SHA-256)</th>
-                                </tr>
-                            </thead>
-                            <tbody id="users-table-body"></tbody>
-                        </table>
+                    <div class="session-item">
+                        <dt>Mã người dùng</dt>
+                        <dd id="info-userid" class="mono-val">-</dd>
                     </div>
-                    <p id="storage-note" class="storage-note"></p>
-                </div>
-            </div>
-        </aside>
+                    <div class="session-item">
+                        <dt>Đăng nhập lúc</dt>
+                        <dd id="info-loginat" class="mono-val tabular-nums">-</dd>
+                    </div>
+                </dl>
+
+                <button type="button" id="logout-btn" class="btn btn-logout btn-full">
+                    <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Đăng xuất</span>
+                </button>
+            </section>
+        </div>
     </main>
+
+    <!-- Backdrop & Ngăn kéo trượt SCR-03 (mặc định đóng) -->
+    <div id="drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+
+    <aside
+        id="scr-03-drawer"
+        class="design-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="drawer-title"
+        aria-hidden="true"
+    >
+        <div class="drawer-header">
+            <div>
+                <span class="tech-tag">UC-01 · SCR-03 · DFD &amp; ERD</span>
+                <h2 id="drawer-title" class="drawer-title">Minh họa luồng thiết kế</h2>
+            </div>
+            <button type="button" id="close-drawer-btn" class="icon-close-btn" aria-label="Đóng ngăn kéo">
+                <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="drawer-body">
+            <section class="drawer-section">
+                <h3 class="section-title">1. Kịch bản kiểm thử nhanh (điền form 1 chạm)</h3>
+                <div id="quick-tests-container" class="quick-tests-grid"></div>
+            </section>
+
+            <section class="drawer-section">
+                <h3 class="section-title">2. Dấu vết thực thi DFD &amp; Lưu đồ thuật toán</h3>
+                <div id="trace-steps-container" class="trace-list"></div>
+            </section>
+
+            <section class="drawer-section">
+                <div class="section-header-row">
+                    <h3 class="section-title">3. Kho dữ liệu D1: Bảng <code>Users</code></h3>
+                    <button type="button" id="reset-db-btn" class="btn-subtle-sm">Khởi tạo lại</button>
+                </div>
+                <div class="table-scroll">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>username / full_name</th>
+                                <th>password_hash (SHA-256)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body"></tbody>
+                    </table>
+                </div>
+                <p id="storage-note" class="storage-note"></p>
+            </section>
+        </div>
+    </aside>
 
     <!-- Nạp script theo thứ tự phụ thuộc để chạy trực tiếp qua file:// không cần server -->
     <script src="js/hash.js"></script>
